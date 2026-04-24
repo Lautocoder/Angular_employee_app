@@ -1,0 +1,7 @@
+
+@let empl = employee();
+<div class="border-2 border-blue-600 m-2 p-2  w-60">
+  <p><span class="font-bold text-blue-900">Name : </span> <span class="cursor-pointer hover:underline" (click)="onNameClick()">{{ empl.name }}</span></p>
+  <p><span class="font-bold text-blue-900">Department: </span> {{ empl.department }}</p>
+  <p><span class="font-bold text-blue-900">Level: </span> {{ empl.level | level }}</p>
+</div>

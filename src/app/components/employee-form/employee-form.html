@@ -1,0 +1,71 @@
+<div class="flex m-2 p-2 w-90 bg-white border-2 border-blue-800 rounded-lg shadow">
+    <form [formGroup]="form" (submit)="onSubmit()" class="space-y-4 mx-4 w-full">
+        <div class="grid grid-cols-3 gap-4 font-roboto">
+            <label for="name" class="font-semibold">Name</label>
+
+            <div class="flex flex-col col-span-2">
+                <input type="text" id="name" formControlName="name" required
+                    class="border text-sm px-2 border-gray-300 rounded col-span-2" />
+                    @if (form.get('name')?.touched) {
+                        @if (form.get('name')?.hasError('required') ) {
+                            <p class="text-red-500 text-sm">
+                                Name is required.
+                            </p>
+                        }
+                        @if (form.get('name')?.hasError('minlength')) {
+                            <p class="text-red-500 text-sm">
+                                Name must be at least 2 characters long.
+                            </p>
+                        }
+                    }
+            </div>
+
+            <label for="level" class="font-semibold">Level</label>
+            <div class="flex flex-col col-span-2">
+                <select type="select" id="level" formControlName="level" required
+                    class="border border-gray-300 rounded ">
+                    <option value="">Select a level</option>
+                    <option value="J">Junior</option>
+                    <option value="M">Medium</option>
+                    <option value="S">Senior</option>
+                </select>
+                @if (form.get('level')?.touched && form.get('level')?.hasError('required')) {
+                    <p class="text-red-500 text-sm">
+                        Level is required.
+                    </p>
+                }
+            </div>
+
+            <label for="department" class="font-semibold">Department</label>
+            <div class="flex flex-col col-span-2">
+                <select id="department" formControlName="department" required class="border border-gray-300 rounded">
+                    <option value="">Select a department</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="HR">Human Resources</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Sales">Sales</option>
+                </select>
+                @if (form.get('department')?.touched && form.get('department')?.hasError('required')) {
+                    <p class="text-red-500 text-sm">
+                        Department is required.
+                    </p>
+                }
+            </div>
+        </div>
+        <div class=" flex justify-center w-full gap-2">
+            <button type="submit"
+            [disabled]="form.invalid"
+                class="bg-green-700 text-white px-4 py-1 rounded hover:bg-green-800 disabled:bg-gray-400 disabled:cursor-not-allowed">
+                @if(updateMode) {
+                    Update
+                } @else {
+                    Submit
+                }
+            </button>
+            <button type="button" (click)="cancel()"
+                class="bg-gray-700 text-white px-4 py-1 rounded hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed">
+                Cancel
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,7 @@
+
+
+@let emp = employee();
+
+@if (emp) {
+    <app-employee-form [employee]="emp" (updateEmployee)="onEditEmployee($event)"/>
+}

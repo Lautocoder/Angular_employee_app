@@ -1,0 +1,18 @@
+<main class="flex flex-col gap-2 m-4">
+    <h1 class="text-3xl">Employee List</h1>
+    <div class="flex w-full justify-end">
+        <button (click)="onAddEmployee()" class="bg-blue-700 text-white px-4 py-1 rounded hover:bg-blue-800 disabled:bg-gray-400 disabled:cursor-not-allowed">
+            Add Employee
+        </button>
+    </div>
+    <app-employee-list 
+        [employees]="employees" 
+        (detailsClick)="onSelectEmployee($event)"
+        (editClick)="onEditEmployee($event)"
+        (deleteClick)="onDeleteEmployee($event)"></app-employee-list>
+    @if (!selectedEmployee) {
+        <p class=" mt-2 text-gray-500">No employee selected.</p>
+    }@else {
+        <app-employee [employee]="selectedEmployee"  />
+    }
+</main>

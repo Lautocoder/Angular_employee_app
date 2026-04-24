@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "employe_app": {
+    "employeee_app": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -56,10 +56,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "employe_app:build:production"
+              "buildTarget": "employeee_app:build:production"
             },
             "development": {
-              "buildTarget": "employe_app:build:development"
+              "buildTarget": "employeee_app:build:development"
             }
           },
           "defaultConfiguration": "development"
