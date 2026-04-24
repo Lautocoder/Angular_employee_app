@@ -1,0 +1,15 @@
+
+
+
+<h1 class="text-2xl font-bold m-4">Edit Employee</h1>
+
+@if (employee()) {
+    <app-employee-form 
+        [employee]="employee()" 
+        (updateEmployee)="onEditEmployee($event)"
+    >
+    </app-employee-form>
+}
+@else {
+    <h1> Not Found</h1>
+}

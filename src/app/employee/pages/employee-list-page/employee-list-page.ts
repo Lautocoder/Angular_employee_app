@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Employee } from '../../models/Employee';
 import { Router } from '@angular/router';
 import { EmployeeApiService } from '../../services/employee-api-service';
@@ -13,9 +13,9 @@ import { EmployeeList } from '../../components/employee-list/employee-list';
   styleUrl: './employee-list-page.css',
 })
 export class EmployeeListPage {
-  employees: Employee[] = [];
-  selectedEmployee: Employee | null = null;
-  // readonly employeeService = inject(EmployeeService);
+
+  employees = signal<Employee[]>([]);
+  selectedEmployee = signal<Employee | null>(null);
   employeeApiService = inject(EmployeeApiService);
   router = inject(Router);
 
@@ -25,7 +25,7 @@ export class EmployeeListPage {
   constructor() {
     this.employeeApiService.getEmployees().subscribe({
       next: (employees) => {
-        this.employees = employees;
+        this.employees.set(employees);
       },
       error: (error) => {
         console.error('Error fetching employees:', error);
@@ -37,7 +37,7 @@ export class EmployeeListPage {
   onSelectEmployee(employeeId: string) {
     this.employeeApiService.getEmployeeById(employeeId).subscribe({
       next: (employee) => {
-        this.selectedEmployee = employee;
+        this.selectedEmployee.set(employee);
       },
       error: (error) => {
         console.error('Error fetching employee:', error);
@@ -58,12 +58,12 @@ export class EmployeeListPage {
   }
 
   onDeleteEmployee(employeeId: string) {
-    this.selectedEmployee = null;
+    this.selectedEmployee.set(null);
     this.employeeApiService.deleteEmployee(employeeId).pipe(
       concatMap(() => this.employeeApiService.getEmployees())
     ).subscribe({
       next: (employees) => {
-        this.employees = employees;
+        this.employees.set(employees);
       },
       error: (error) => {
         console.error('Error deleting employee:', error);

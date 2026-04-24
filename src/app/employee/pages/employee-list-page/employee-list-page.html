@@ -6,13 +6,13 @@
         </button>
     </div>
     <app-employee-list 
-        [employees]="employees" 
+        [employees]="employees()" 
         (detailsClick)="onSelectEmployee($event)"
         (editClick)="onEditEmployee($event)"
         (deleteClick)="onDeleteEmployee($event)"></app-employee-list>
-    @if (!selectedEmployee) {
+    @if (!selectedEmployee()) {
         <p class=" mt-2 text-gray-500">No employee selected.</p>
     }@else {
-        <app-employee [employee]="selectedEmployee"  />
+        <app-employee [employee]="selectedEmployee()!"  ></app-employee>
     }
 </main>

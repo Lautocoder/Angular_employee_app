@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { EmployeeForm } from '../../components/employee-form/employee-form';
 import { Employee } from '../../models/Employee';
-import { EmployeeService } from '../../services/employee-service';
 import { Router } from '@angular/router';
+import { EmployeeApiService } from '../../services/employee-api-service';
 
 @Component({
   selector: 'app-add-employee-page',
@@ -12,12 +12,11 @@ import { Router } from '@angular/router';
 })
 export class AddEmployeePage {
 
-  employeeService = inject(EmployeeService);
+  employeeApiService = inject(EmployeeApiService);
   router = inject(Router);
 
   onAddEmployee(employee: Employee) {
-    this.employeeService.addEmployee(employee);
-    // redirect to the employee list page or show a success message
+    this.employeeApiService.addEmployee(employee).subscribe();
     this.router.navigate(['/employees']);
   }
 }

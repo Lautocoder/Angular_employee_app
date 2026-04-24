@@ -4,7 +4,7 @@ import { Employee } from '../models/Employee';
 
 
 const API_BASE_URl = "http://localhost:5000";
-const TOKEN = "your-token-here";
+const TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InN0YW5sZXlsYWZsZXVyMzJAZ21haWwuY29tIiwiZmlyc3ROYW1lIjoiU3RhbmxleSIsImxhc3ROYW1lIjoiTGFmbGV1ciIsIl9pZCI6IjY5ZWJiZGZmZWNiMGExZGE1MTMyMDFhOSIsImlhdCI6MTc3NzA1NzMyMSwiZXhwIjoxNzc3MTQzNzIxfQ.7-efTriFIUBSEFus8p3KphponoU7n4vsvMtgihekIns";
 
 @Injectable({
   providedIn: 'root',
